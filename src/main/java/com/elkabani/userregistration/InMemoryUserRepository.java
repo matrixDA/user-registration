@@ -11,8 +11,12 @@ public class InMemoryUserRepository implements UserRepository {
 
     @Override
     public void save(User user) {
-        System.out.println("Saving user: " + user.toString());
-        users.put(user.getEmail(), user);
+        if (!users.containsKey(user.getEmail())) {
+            System.out.println("Saving user: " + user.toString());
+            users.put(user.getEmail(), user);
+        }
+        else
+            throw new RuntimeException("User with email " + user.getEmail() + " already exists");
     }
 
     @Override
